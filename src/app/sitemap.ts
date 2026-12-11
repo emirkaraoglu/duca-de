@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { families, products } from "@/content/products";
 import { site } from "@/content/site";
 
-// Written once at build time into out/ (static export).
+// Generated once at build time.
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {

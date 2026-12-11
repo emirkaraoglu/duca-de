@@ -6,7 +6,7 @@ export const PLACEHOLDER = "[PLACEHOLDER]";
 /** Search engines may index the site only when SITE_LIVE=1 is set at build time (the real domain). */
 export const isLive = process.env.SITE_LIVE === "1";
 
-// The domain is not decided yet. Set SITE_URL at build time, e.g. SITE_URL=https://www.example.de
+// Public address, set with SITE_URL at build time (the Dockerfile passes https://ducapumpe.de).
 if (isLive && !process.env.SITE_URL) {
   throw new Error("SITE_LIVE=1 needs SITE_URL (the real domain, e.g. https://ducapumpe.de).");
 }
