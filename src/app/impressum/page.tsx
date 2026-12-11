@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fact, LegalPage } from "@/components/LegalPage";
-import { contact, provider, site } from "@/content/site";
+import { contact, PLACEHOLDER, provider, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Impressum",
@@ -24,10 +24,13 @@ export default function ImpressumPage() {
         {provider.country}
       </address>
 
-      <h3>Vertreten durch</h3>
-      <p>
-        <Fact value={provider.representative} hint="Geschäftsführer oder andere vertretungsberechtigte Person" />
-      </p>
+      {/* Hidden until the representative is known (Emir, 11 December 2026). Fill provider.representative in site.ts. */}
+      {provider.representative !== PLACEHOLDER && (
+        <>
+          <h3>Vertreten durch</h3>
+          <p>{provider.representative}</p>
+        </>
+      )}
 
       <h3>Kontakt</h3>
       <p>

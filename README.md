@@ -18,7 +18,7 @@ grep -rn "PLACEHOLDER" src
 Doldurulacaklar:
 
 - **Impressum (§ 5 DDG zorunlu):** şimdilik Türkiye'deki şirketin bilgileri kullanılıyor: Worimex İklimlendirme Sistemleri San. ve Tic. A.Ş., adres, telefon, info@ducapump.com, İstanbul ticaret sicil no ve MERSIS no. Eksikler:
-  - şirketi temsile yetkili kişi
+  - **şirketi temsile yetkili kişi (zorunlu, unutulmasın):** "Vertreten durch" bölümü bu bilgi gelene kadar sayfada gizli. `src/content/site.ts` içinde `provider.representative` doldurulunca kendiliğinden görünür.
   - tüketici uyuşmazlığı tahkimi (Verbraucherstreitbeilegung) maddesinin onayı
   - Almanya'da şirket kurulunca: Alman şirketinin bilgileri ve USt-IdNr. (`provider.vatId` doldurulunca sayfada görünür)
 - **Datenschutz:**
