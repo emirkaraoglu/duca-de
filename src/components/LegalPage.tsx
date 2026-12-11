@@ -29,7 +29,7 @@ export function LegalPage({
 
 /** Shows a fact, or a highlighted marker while the fact is still missing. */
 export function Fact({ value, hint }: { value: string; hint?: string }) {
-  if (value !== "[PLACEHOLDER]") return <>{value}</>;
+  if (value !== "[PLACEHOLDER]") return /^[^\s@]+@[^\s@]+$/.test(value) ? <a href={`mailto:${value}`}>{value}</a> : <>{value}</>;
   return (
     <mark className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[13px] text-amber-900">
       [PLACEHOLDER{hint ? `: ${hint}` : ""}]

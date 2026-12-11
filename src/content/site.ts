@@ -24,7 +24,7 @@ export const contact = {
   role: "Länderdirektor Deutschland",
   phone: "+49 175 897 53 69",
   phoneHref: "tel:+491758975369",
-  email: PLACEHOLDER,
+  email: "verkauf@ducapumpe.de",
 };
 
 /** Impressum facts (§ 5 DDG). Not supplied yet. */
@@ -37,7 +37,7 @@ export const provider = {
   register: PLACEHOLDER, // Registergericht und Registernummer, z. B. Amtsgericht München, HRB 12345
   vatId: PLACEHOLDER, // Umsatzsteuer-Identifikationsnummer nach § 27a UStG
   phone: PLACEHOLDER,
-  email: PLACEHOLDER,
+  email: "verkauf@ducapumpe.de", // German sales address (from Emir, 11 December 2026)
   contentResponsible: PLACEHOLDER, // Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Name und Anschrift
 };
 

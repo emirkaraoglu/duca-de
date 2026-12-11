@@ -58,7 +58,11 @@ export default function KontaktPage() {
               <MailIcon width={26} height={26} className="text-royal" />
               <div>
                 <p className="text-sm text-muted">E-Mail</p>
-                <p className="mt-2 text-xl font-semibold break-all text-ink group-hover:text-royal">{contact.email}</p>
+                <p className="mt-2 text-xl font-semibold text-ink group-hover:text-royal">
+                  {/* Wrap after the @ only, never inside the domain. */}
+                  {contact.email.split("@")[0]}@<wbr />
+                  {contact.email.split("@")[1]}
+                </p>
               </div>
             </a>
           ) : (

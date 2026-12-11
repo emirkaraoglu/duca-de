@@ -16,6 +16,9 @@ export function Footer() {
           <a href={contact.phoneHref} className="mt-2 block text-2xl hover:text-green">
             {contact.phone}
           </a>
+          <a href={`mailto:${contact.email}`} className="mt-1 block text-white/80 hover:text-green">
+            {contact.email}
+          </a>
           <p className="mt-6 text-sm text-green">Ihr Ansprechpartner</p>
           <p className="mt-2 text-lg">{contact.person}</p>
           <p className="text-sm leading-6 text-white/60">{contact.role}</p>

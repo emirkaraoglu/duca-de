@@ -23,7 +23,7 @@ Doldurulacaklar:
   - yetkili kişi (Geschäftsführer)
   - ticaret sicili: mahkeme ve HRB numarası
   - USt-IdNr.
-  - telefon ve e-posta
+  - firma telefonu (e-posta dolu: verkauf@ducapumpe.de)
   - içerikten sorumlu kişi (§ 18 MStV)
   - tüketici uyuşmazlığı tahkimi (Verbraucherstreitbeilegung) maddesinin onayı
 - **Datenschutz:**
@@ -31,7 +31,6 @@ Doldurulacaklar:
   - log dosyalarının kaç gün saklandığı
   - veri koruma görevlisi var mı
   - firmanın bağlı olduğu eyaletin veri koruma kurumu
-- **İletişim:** Almanya ekibinin e-posta adresi.
 
 Yasal metinler bu sitenin gerçekte ne yaptığına göre yazıldı: çerez yok, form yok, analiz aracı yok, yazı tipi kendi sunucudan geliyor, YouTube videosu yalnız tıklanınca yükleniyor. **Yayından önce bir avukata kontrol ettirin.**
 
