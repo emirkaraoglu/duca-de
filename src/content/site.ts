@@ -32,7 +32,7 @@ export const contact = {
  * as published on ducapump.com (contact page and KVKK notice). Replace with the German company once it exists.
  */
 export const provider = {
-  company: "Worimex Co.", // Full trade name with legal form (A.Ş. / Ltd. Şti.) still to be confirmed
+  company: "Worimex İklimlendirme Sistemleri San. ve Tic. A.Ş.", // Full trade name (Emir, 11 December 2026)
   street: "Osmangazi Mah. 3121. Sokak No: 5/2",
   city: "34518 Esenyurt / İstanbul",
   country: "Türkei",
