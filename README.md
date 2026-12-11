@@ -1,11 +1,11 @@
 # DUCA Deutschland web sitesi
 
-DUCA'nın Almanya sitesi. Dili yalnız Almanca. Next.js ile yazıldı. Derlenince yalnız **düz dosyalar** çıkar: HTML, CSS, JS, görseller ve PDF'ler.
+DUCA'nın Almanya sitesi, dili yalnız Almanca. Next.js 16 ile yazıldı ve Docker imajı olarak Coolify'da yayınlanıyor. Tasarım, animasyonlar ve ürün yelpazesi UK sitesiyle aynı.
 
-Sunucuda Node.js, PHP ya da veritabanı gerekmez. Apache, Nginx, IIS veya cPanel, hangisi varsa olur.
-
-- **UK sitesinden türetildi:** tasarım, animasyonlar ve ürün yelpazesi aynı.
+- **Canlı adres:** https://ducapumpe.de (www'suz). www ve http adresleri buraya yönlenir.
 - **Sipariş:** sitede sipariş düğmesi ve sepet yok. Ziyaretçi telefonla Almanya ülke direktörüne ulaşır.
+
+> **Dikkat:** `main` branch'ine yapılan her push birkaç dakika içinde doğrudan **canlı** siteye çıkar. Test edilmemiş kodu `main`'e göndermeyin; değişikliği önce yerelde (`npm run build`) deneyin.
 
 ## 0. Yayından önce doldurulması gerekenler
 
@@ -35,75 +35,71 @@ Doldurulacaklar:
 
 Yasal metinler bu sitenin gerçekte ne yaptığına göre yazıldı: çerez yok, form yok, analiz aracı yok, yazı tipi kendi sunucudan geliyor, YouTube videosu yalnız tıklanınca yükleniyor. **Yayından önce bir avukata kontrol ettirin.**
 
-## 1. Derleme
+## 1. Yayın (Coolify)
 
-Derleme sunucuda değil, derleyen bilgisayarda yapılır. Bilgisayarda **Node.js 20.9 veya üstü** olmalı.
+| | |
+|---|---|
+| Depo | `git@github.com:emirkaraoglu/duca-de.git` |
+| Branch | `main`. Her push otomatik yayına çıkar. |
+| Teknoloji | Node.js 24 (`node:24-alpine`), Next.js 16.4.6, React 19.3, npm (`package-lock.json`) |
+| Uygulama dizini | Depo kökü, monorepo değil |
+| Build | Kökteki `Dockerfile` (çok aşamalı, `output: "standalone"`) |
+| Port | `3000`. Uygulama `0.0.0.0` üzerinde dinler. |
+| Kullanıcı | Root değil: imajdaki `node` kullanıcısı (uid 1000) |
+| Sağlık kontrolü | Dockerfile'da `HEALTHCHECK` tanımlı: ana sayfa (`/`) 200 dönerse başarılı. Ana sayfa yönlendirme yapmaz. |
+| Veritabanı | Yok |
+| Kalıcı klasör | Yok. Site dosya yüklemez, oturum ve çerez tutmaz. |
+| Taşınacak veri | Yok |
+| İmaj boyutu | Tahminen 230 MB (Node 24 Alpine + 46 MB sunucu + 22 MB görsel) |
+
+### Ortam değişkenleri
+
+Değişkenlerin ikisi de **build sırasında** gerekir; Coolify'da "Build Variable" olarak işaretlenmeli. Sayfalar build sırasında hazırlandığı için bu değerleri yalnız çalışma anında vermek işe yaramaz.
+
+| Ad | Ne işe yarar | Değer |
+|---|---|---|
+| `SITE_URL` | Sitenin herkese açık adresi. Sonunda `/` olmaz. Canonical linkler, `sitemap.xml`, `robots.txt` ve ürün şemasındaki adresler bundan üretilir. Verilmezse `https://ducapumpe.de` kullanılır. | `https://ducapumpe.de` |
+| `SITE_LIVE` | `1` olursa Google siteyi dizine ekleyebilir. Başka her değerde `robots.txt` her şeyi engeller ve sayfalar `noindex` olur. | Yayına açılınca `1` |
+
+Gizli değer yok. `.env` dosyaları `.dockerignore` ile imajın dışında tutulur.
+
+### Alan adı ve yönlendirmeler
+
+- HTTPS ve www → www'suz yönlendirmesi Coolify'ın proxy'sinde yapılır. Uygulama bunu kendisi yapmaz.
+- **Asıl adres `SITE_URL` ile aynı olmalı:** `https://ducapumpe.de`.
+- Alan adında e-posta kullanılıyorsa MX, SPF, DKIM ve DMARC kayıtlarına dokunulmamalı.
+- Eski bir siteden yönlendirilecek adres yok. Uygulamanın kendi yönlendirmesi yalnız sonu `/` olmayan adresleri `/` ile biten adrese çevirmektir (örneğin `/kontakt` → `/kontakt/`).
+- **hreflang yok.** Site, UK sitesini (ducapump.co.uk) hreflang ile göstermiyor; iki sitenin satıcısı ve sayfa yapısı farklı.
+
+### Yayından sonra kontrol
+
+- [ ] Sitede hiç sarı `[PLACEHOLDER]` kalmadı mı? Özellikle `/impressum/` ve `/datenschutz/` sayfalarına bakın.
+- [ ] `https://ducapumpe.de/robots.txt` içinde `Allow: /` ve sitemap satırı var mı?
+- [ ] Sayfa kaynağındaki `<link rel="canonical">` `https://ducapumpe.de/...` gösteriyor mu?
+- [ ] `http://` ve `www.` adresleri `https://ducapumpe.de`'ye yönleniyor mu?
+- [ ] Olmayan bir adres DUCA'nın 404 sayfasını gösteriyor mu?
+- [ ] Impressum ve Datenschutz her sayfanın alt bilgisinden açılıyor mu? Almanya'da bu zorunlu.
+- [ ] Google Search Console'a `https://ducapumpe.de/sitemap.xml` gönderildi mi?
+
+## 2. Yerelde çalıştırma
+
+Node.js 20.9 veya üstü gerekir.
 
 ```bash
 npm ci
-SITE_LIVE=1 SITE_URL=https://www.ALANADI.de npm run build
+npm run dev
 ```
 
-Windows PowerShell'de:
+Docker ile denemek için:
 
-```powershell
-npm ci
-$env:SITE_LIVE="1"; $env:SITE_URL="https://www.ALANADI.de"; npm run build
+```bash
+docker build --build-arg SITE_URL=http://localhost:3000 -t duca-de .
+docker run --rm -p 3000:3000 duca-de
 ```
 
-Çıktı `out/` klasörüne yazılır, yaklaşık 33 MB.
+## 3. İçerik güncelleme
 
-- **`SITE_URL`:** sitenin gerçek adresi. Google için asıl adres (canonical), site haritası ve paylaşım önizlemeleri bundan üretilir. Alan adı henüz belli değil.
-- **`SITE_LIVE=1`:** yalnız gerçek alan adı için kullanılır. Bu ayar olmadan derlenen site Google'a "beni dizine ekleme" der: `robots.txt` her şeyi engeller ve her sayfada `noindex` olur. Deneme sunucularında bu ayarı koymayın.
-- `SITE_LIVE=1` verilip `SITE_URL` verilmezse derleme bilerek hata verir.
-
-## 2. Sunucuya yükleme
-
-`out/` klasörünün **içindekileri** sitenin kök klasörüne kopyalayın (`public_html`, `/var/www/duca-de`, `wwwroot` gibi). Klasörün kendisini değil, içini kopyalayın.
-
-Gizli dosyalar da kopyalanmalı. `out/.htaccess` Apache içindir.
-
-Her sayfa `klasör/index.html` biçimindedir; örneğin `/kontakt/` adresi `kontakt/index.html` dosyasıdır. Bu yüzden ek bir yönlendirme kuralı gerekmez.
-
-### Apache veya cPanel
-
-Ek iş yok. `out/.htaccess` zaten şunları yapar:
-- 404 sayfası
-- HTTPS'e yönlendirme
-- önbellek ve sıkıştırma
-
-`mod_rewrite` ve `mod_headers` açık olmalı.
-
-Adres hep www'lu (ya da hep www'suz) olsun isterseniz, alan adı belli olunca `.htaccess`'e bir kural ekleyin.
-
-**Dikkat:** sunucu bir yük dengeleyici ya da Cloudflare arkasındaysa ve HTTPS orada bitiyorsa, `.htaccess`'teki HTTPS kuralı sonsuz yönlendirme yapabilir. O durumda o iki satırı silin ve yönlendirmeyi proxy'de yapın.
-
-### Nginx
-
-`deploy/nginx.conf` örneğini kullanın. İçindeki `example.de` yerine gerçek alan adını yazın, sertifika yollarını ve `root` klasörünü kendinize göre değiştirin.
-
-### Windows Server (IIS)
-
-`deploy/web.config` dosyasını sitenin kök klasörüne, `index.html`'in yanına kopyalayın. HTTPS yönlendirmesi için IIS **URL Rewrite** modülü kurulu olmalı.
-
-## 3. Alan adı ve DNS
-
-1. Alan adının A/AAAA (ya da `www` için CNAME) kayıtlarını sunucuya yönlendirin.
-2. Alan adında e-posta kullanılıyorsa **MX, SPF, DKIM ve DMARC kayıtlarına dokunmayın.**
-3. Sunucuya geçerli bir SSL sertifikası kurun, örneğin Let's Encrypt.
-
-## 4. Yayından sonra kontrol
-
-- [ ] Sitede hiç sarı `[PLACEHOLDER]` kalmadı mı? Özellikle `/impressum/` ve `/datenschutz/` sayfalarına bakın.
-- [ ] `/robots.txt` içinde `Allow: /` ve doğru alan adıyla sitemap satırı var mı?
-- [ ] `http://` ile açılan adres `https://`'e yönleniyor mu?
-- [ ] Olmayan bir adres DUCA'nın 404 sayfasını gösteriyor mu?
-- [ ] Impressum ve Datenschutz her sayfanın alt bilgisinden açılıyor mu? Almanya'da bu zorunlu.
-- [ ] Google Search Console'a alan adını ekleyip `/sitemap.xml` gönderin.
-
-## 5. İçerik güncelleme
-
-Her değişiklikten sonra yeniden derleyin ve `out/` klasörünü tekrar yükleyin.
+Değişikliği yapıp `main` branch'ine push etmek yeter; yayın kendiliğinden olur. Her push sunucuda yeni bir build başlattığı için küçük değişiklikleri birleştirip tek seferde gönderin.
 
 | Ne | Nerede |
 |---|---|
@@ -123,12 +119,6 @@ node scripts/normalize-images.mjs public/products/<ürün>/1.png
 
 Betik boş kenarları kırpar, ürünü diğerleriyle aynı oranda ortalar ve yanına `1.webp` yazar. Sonra PNG'yi silin.
 
-Yerelde çalıştırmak için:
-
-```bash
-npm run dev
-```
-
 ## Sayfalar
 
 | Adres | Sayfa |
@@ -145,5 +135,6 @@ npm run dev
 ## Teknik özet
 
 - Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript.
-- `next.config.ts` içinde `output: "export"` ve `trailingSlash: true` var. Görsel optimizasyonu kapalı, çünkü görseller önceden küçültülmüş WebP.
-- Sunucu tarafında çalışan kod yok: form, API ve çerez yok. Fabrika videosu YouTube'un çerezsiz modunda ve yalnız tıklanınca yükleniyor.
+- Bütün sayfalar build sırasında hazırlanır; Node sunucusu yalnız hazır sayfaları ve dosyaları verir.
+- Görsel optimizasyonu kapalı, çünkü görseller önceden küçültülmüş WebP.
+- Form, API ve çerez yok. Fabrika videosu YouTube'un çerezsiz modunda ve yalnız tıklanınca yükleniyor.
