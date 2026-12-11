@@ -27,18 +27,23 @@ export const contact = {
   email: "verkauf@ducapumpe.de",
 };
 
-/** Impressum facts (§ 5 DDG). Not supplied yet. */
+/**
+ * Impressum facts (§ 5 DDG). For now the provider is the Turkish company behind DUCA (Emir, 11 December 2026),
+ * as published on ducapump.com (contact page and KVKK notice). Replace with the German company once it exists.
+ */
 export const provider = {
-  company: PLACEHOLDER, // Firmenname mit Rechtsform, z. B. GmbH
-  street: PLACEHOLDER,
-  city: PLACEHOLDER, // PLZ und Ort
-  country: "Deutschland",
-  representative: PLACEHOLDER, // Vertretungsberechtigte Person(en), z. B. Geschäftsführer
-  register: PLACEHOLDER, // Registergericht und Registernummer, z. B. Amtsgericht München, HRB 12345
-  vatId: PLACEHOLDER, // Umsatzsteuer-Identifikationsnummer nach § 27a UStG
-  phone: PLACEHOLDER,
-  email: "verkauf@ducapumpe.de", // German sales address (from Emir, 11 December 2026)
-  contentResponsible: PLACEHOLDER, // Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Name und Anschrift
+  company: "Worimex Co.", // Full trade name with legal form (A.Ş. / Ltd. Şti.) still to be confirmed
+  street: "Osmangazi Mah. 3121. Sokak No: 5/2",
+  city: "34518 Esenyurt / İstanbul",
+  country: "Türkei",
+  representative: PLACEHOLDER, // Vertretungsberechtigte Person(en), z. B. Yönetim Kurulu Başkanı / Müdür
+  register: "Handelsregister Istanbul (İstanbul Ticaret Sicil Müdürlüğü), Registernummer 160666-5",
+  mersis: "0814079650500001", // Turkish central registry number (MERSIS)
+  // A German USt-IdNr. is shown only once the company has one; leave null until then.
+  vatId: null as string | null,
+  phone: "+90 212 830 66 61",
+  phoneHref: "tel:+902128306661",
+  email: "info@ducapump.com",
 };
 
 export const social = [

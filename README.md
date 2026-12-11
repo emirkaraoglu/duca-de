@@ -17,15 +17,11 @@ grep -rn "PLACEHOLDER" src
 
 Doldurulacaklar:
 
-- **Impressum (§ 5 DDG zorunlu):**
-  - firma unvanı ve hukuki biçimi
-  - adres
-  - yetkili kişi (Geschäftsführer)
-  - ticaret sicili: mahkeme ve HRB numarası
-  - USt-IdNr.
-  - firma telefonu (e-posta dolu: verkauf@ducapumpe.de)
-  - içerikten sorumlu kişi (§ 18 MStV)
+- **Impressum (§ 5 DDG zorunlu):** şimdilik Türkiye'deki şirketin (Worimex) ducapump.com'da yayımlanan bilgileri kullanılıyor: adres, telefon, info@ducapump.com, İstanbul ticaret sicil no ve MERSIS no. Eksikler:
+  - şirketin tam unvanı ve hukuki biçimi (A.Ş. / Ltd. Şti.); şimdilik "Worimex Co." yazıyor
+  - şirketi temsile yetkili kişi
   - tüketici uyuşmazlığı tahkimi (Verbraucherstreitbeilegung) maddesinin onayı
+  - Almanya'da şirket kurulunca: Alman şirketinin bilgileri ve USt-IdNr. (`provider.vatId` doldurulunca sayfada görünür)
 - **Datenschutz:**
   - hosting firması ve sunucunun yeri
   - log dosyalarının kaç gün saklandığı

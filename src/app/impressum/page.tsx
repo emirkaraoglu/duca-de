@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/impressum" },
 };
 
-// Anbieterkennzeichnung nach § 5 Digitale-Dienste-Gesetz (DDG) und § 18 Abs. 2 Medienstaatsvertrag (MStV).
-// The provider's details have not been supplied yet: every [PLACEHOLDER] must be filled before launch (src/content/site.ts).
+// Anbieterkennzeichnung nach § 5 Digitale-Dienste-Gesetz (DDG).
+// Provider facts live in src/content/site.ts; every [PLACEHOLDER] must be filled before launch.
 export default function ImpressumPage() {
   return (
     <LegalPage title="Impressum" note="Stand: Dezember 2026.">
@@ -31,35 +31,33 @@ export default function ImpressumPage() {
 
       <h3>Kontakt</h3>
       <p>
-        Telefon: <Fact value={provider.phone} />
+        Telefon: <a href={provider.phoneHref}>{provider.phone}</a>
         <br />
         E-Mail: <Fact value={provider.email} />
       </p>
 
       <h3>Registereintrag</h3>
       <p>
-        <Fact value={provider.register} hint="Registergericht und Registernummer" />
+        {provider.register}
+        <br />
+        MERSIS-Nr.: {provider.mersis}
       </p>
 
-      <h3>Umsatzsteuer-Identifikationsnummer</h3>
-      <p>
-        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: <Fact value={provider.vatId} />
-      </p>
-
-      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
-      <p>
-        <Fact value={provider.contentResponsible} hint="Name und Anschrift" />
-      </p>
+      {provider.vatId && (
+        <>
+          <h3>Umsatzsteuer-Identifikationsnummer</h3>
+          <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {provider.vatId}</p>
+        </>
+      )}
 
       <h2>Ansprechpartner in Deutschland</h2>
       <p>
         {contact.person}, {contact.role}
         <br />
         Telefon: <a href={contact.phoneHref}>{contact.phone}</a>
+        <br />
+        E-Mail: <Fact value={contact.email} />
       </p>
-
-      <h2>Marke</h2>
-      <p>DUCA ist eine Marke der Worimex Co., Istanbul, Türkei.</p>
 
       <h2>Verbraucherstreitbeilegung</h2>
       <p>
